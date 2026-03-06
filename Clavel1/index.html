@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouhamed Clavel KALLA | Architecte Fullstack</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #030712;
+            --text-main: #ffffff;
+            --text-secondary: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.015);
+            --accent-color: #fbbf24;
+            --accent-glow: rgba(251, 191, 36, 0.25);
+            --card-bg: #0b1224;
+            --nav-bg: rgba(3, 7, 18, 0.9);
+            /* Contrôle de la luminosité via l'admin */
+            --site-brightness: 1;
+        }
+
+        body.light-theme {
+            --bg-color: #f8fafc;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --card-bg: #ffffff;
+            --nav-bg: rgba(248, 250, 252, 0.9);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            transition: background-color 0.8s ease;
+            overflow-x: hidden;
+            /* Application de la luminosité */
+            filter: brightness(var(--site-brightness));
+        }
+
+        /* Animated Grid Background */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(to right, rgba(251, 191, 36, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(251, 191, 36, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black 0%, transparent 80%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #cursor-glow {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: plus-lighter;
+            filter: blur(40px);
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gold-accent { color: var(--accent-color); }
+        .bg-gold { background-color: var(--accent-color); }
+
+        /* ULTRA CARDS */
+        .glow-border {
+            position: relative;
+            background: rgba(11, 18, 36, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .glow-border:hover {
+            transform: translateY(-20px) scale(1.05);
+            border-color: var(--accent-color);
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8), 
+                        0 0 40px var(--accent-glow);
+        }
+
+        .glow-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, transparent, var(--accent-color), transparent);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+            border-radius: inherit;
+        }
+
+        .glow-border:hover::after { opacity: 0.3; }
+
+        /* TEXT MASK ANIMATION */
+        .text-reveal {
+            background: linear-gradient(to right, #fff 20%, #fbbf24 40%, #fbbf24 60%, #fff 80%);
+            background-size: 200% auto;
+            color: #000;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.2, 1);
+            border: 1px solid var(--accent-color);
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-5px);
+            letter-spacing: 3px;
+            box-shadow: 0 15px 40px var(--accent-glow);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px) skewY(2deg);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) skewY(0deg);
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .logo-font { font-family: 'Playfair Display', serif; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.12.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div id="cursor-glow"></div>
+    <div class="noise"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+        const glow = document.getElementById('cursor-glow');
+        const grid = document.querySelector('.bg-grid');
+        
+        // Initialisation de la luminosité sauvegardée
+        const savedBrightness = localStorage.getItem('mckalla-brightness') || '1';
+        document.documentElement.style.setProperty('--site-brightness', savedBrightness);
+
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            glow.style.left = x + 'px';
+            glow.style.top = y + 'px';
+            document.documentElement.style.setProperty('--mouse-x', (x / window.innerWidth * 100) + '%');
+            document.documentElement.style.setProperty('--mouse-y', (y / window.innerHeight * 100) + '%');
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+
+        const observeElements = () => {
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        };
+
+        const mutObserver = new MutationObserver(observeElements);
+        mutObserver.observe(document.body, { childList: true, subtree: true });
+
+        // Ecouteur pour les changements de paramètres
+        window.addEventListener('mckalla-settings-changed', () => {
+            const b = localStorage.getItem('mckalla-brightness') || '1';
+            document.documentElement.style.setProperty('--site-brightness', b);
+        });
+    </script>
+</body>
+</html>
